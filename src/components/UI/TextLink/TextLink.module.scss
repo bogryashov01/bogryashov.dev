@@ -1,0 +1,37 @@
+@use '@/styles/variables' as *;
+
+.link {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  color: $ink;
+  font-size: $fs-sm;
+  font-weight: 600;
+  transition:
+    color $transition,
+    gap $transition;
+
+  &:hover {
+    color: $accent;
+    gap: 12px;
+  }
+}
+
+.link__arrow {
+  color: $accent;
+  transition: transform $transition;
+
+  .link:hover & {
+    transform: translateX(3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link:hover {
+    gap: 8px;
+  }
+
+  .link:hover .link__arrow {
+    transform: none;
+  }
+}

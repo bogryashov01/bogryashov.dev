@@ -6,9 +6,11 @@
   margin: 0 auto;
   padding-left: $container-padding;
   padding-right: $container-padding;
+}
 
-  @media (max-width: 767px) {
-    padding-left: $container-padding;
-    padding-right: $container-padding;
+@media (max-width: 767px) {
+  .container {
+    padding-left: $container-padding-mobile;
+    padding-right: $container-padding-mobile;
   }
 }

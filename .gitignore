@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Unused macOS App Store capture
+/public/images/bluebird/app-store.jpg

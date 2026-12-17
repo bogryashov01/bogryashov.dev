@@ -1,0 +1,209 @@
+@use '@/styles/variables' as *;
+
+.contact {
+  background: radial-gradient(ellipse 55% 70% at 15% 34%, #19397c38, transparent 76%);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.14fr);
+  gap: 6%;
+  padding-block: clamp(60px, 7vw, 108px);
+  align-items: start;
+}
+
+.intro {
+  padding-top: 18px;
+  h1 {
+    margin: 28px 0 22px;
+    font: 700 min(8.5vw, 124px)/1 $font-display;
+    letter-spacing: -.055em;
+    span { color: $accent; }
+  }
+}
+
+.available, .time, .channels a, .success {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.available, .time {
+  margin: 0;
+  font: 14px/1.5 $font-mono;
+  color: $ink-soft;
+}
+
+.available::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  background: $accent;
+  border-radius: 50%;
+  box-shadow: 0 0 0 5px $accent-soft;
+  margin-left: 5px;
+}
+
+.lead {
+  margin: 0;
+  max-width: 34ch;
+  color: $ink-soft;
+  font-size: clamp(18px, 1.55vw, 23px);
+  line-height: 1.5;
+}
+
+.channels {
+  margin-top: 48px;
+  a {
+    min-height: 44px;
+    font-weight: 500;
+    &:hover { color: $accent-hover; }
+  }
+  svg { color: $accent-hover; flex-shrink: 0; }
+}
+
+.email {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 8px;
+  font-size: clamp(17px, 1.6vw, 23px);
+  letter-spacing: -.03em;
+
+  button {
+    display: grid;
+    place-items: center;
+    height: 44px;
+    width: 44px;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+    &:hover { background: $accent-soft; }
+  }
+
+  span {
+    color: $ink-soft;
+    font-size: 13px;
+    letter-spacing: normal;
+  }
+}
+
+.social { display: flex; gap: 26px; margin: 12px 0 30px; }
+
+.form {
+  position: relative;
+  background: rgba($surface, .9);
+  border: 1px solid $rule-strong;
+  border-radius: 22px;
+  padding: clamp(24px, 3vw, 46px);
+  box-shadow: 0 24px 80px #0003;
+
+  fieldset, legend {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+
+  label, legend {
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  legend span, .fields > label span {
+    margin-left: 6px;
+    font: 12px $font-sans;
+    color: $muted;
+  }
+
+  input:not([type='checkbox']), textarea {
+    display: block;
+    width: 100%;
+    margin-top: 9px;
+    padding: 13px 15px;
+    font: 16px/1.5 $font-sans;
+    color: $ink;
+    background: $bg;
+    border: 1px solid #343b4d;
+    border-radius: 10px;
+    transition: border-color $transition, box-shadow $transition;
+    &::placeholder { color: $muted; }
+    &:focus {
+      outline: none;
+      border-color: $accent;
+      box-shadow: 0 0 0 4px $accent-glow;
+    }
+  }
+
+  textarea { resize: vertical; min-height: 120px; }
+}
+
+.fields {
+  display: grid;
+  gap: 23px;
+  > button { justify-self: start; gap: 14px; }
+  > button svg { width: 16px; height: 16px; }
+}
+
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.pair label { min-width: 0; }
+
+.topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  legend { margin-bottom: 10px; }
+  label { position: relative; cursor: pointer; }
+  label span {
+    display: block;
+    padding: 10px 16px;
+    border-radius: 32px;
+    border: 1px solid #394155;
+    color: $ink-soft;
+    transition: background $transition, border-color $transition;
+  }
+  label:hover span { border-color: $accent-hover; }
+  input:checked + span { color: $ink; background: $accent-soft; border-color: $accent; }
+  input:focus-visible + span { outline: 2px solid $accent; outline-offset: 3px; }
+}
+
+.honeypot, .topics input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.success, .error { margin: 20px 0 0; font-size: 15px; }
+.error { color: #ffa7a7; }
+.success {
+  color: #83e0bc;
+  animation: sent 300ms ease-out;
+}
+@keyframes sent { from { opacity: 0; translate: 0 5px; } }
+
+@media (max-width: 960px) {
+  .layout { grid-template-columns: 1fr; gap: 32px; max-width: 740px; padding-block: 42px 64px; }
+  .intro { padding: 0; }
+  .intro h1 { font-size: clamp(60px, 15vw, 98px); margin: 18px 0 14px; }
+  .channels { margin-top: 18px; }
+  .social { margin: 0 0 10px; }
+  .contact { background: radial-gradient(ellipse 90% 32% at 20% 14%, #19397c38, transparent); }
+}
+
+@media (max-width: 600px) {
+  .layout { padding-block: 32px 54px; gap: 26px; }
+  .available, .time { font-size: 12px; }
+  .lead { font-size: 17px; }
+  .form { padding: 22px 16px; border-radius: 16px; }
+  .pair { grid-template-columns: 1fr; gap: 18px; }
+  .fields { gap: 18px; }
+  .fields > button { justify-self: stretch; }
+  .email { font-size: clamp(15px, 4.4vw, 18px); }
+  .social { gap: 18px; font-size: 14px; }
+  .channels a { gap: 8px; }
+  .topics label span { padding-inline: 12px; }
+}

@@ -1,15 +1,18 @@
-import type { Metadata } from 'next';
-import ContactPage from '@/components/sections/ContactPage/ContactPage';
+import { pageMetadata, Schema, person } from '@/lib/seo';
+import ContactView from '@/components/sections/contact/ContactView';
+import { SITE_CONFIG } from '@/lib/site-config';
 
-export const metadata: Metadata = {
-  title: 'Contact — Volodymyr Bogryashov',
-  description: 'Get in touch to discuss SaaS products, dashboards, LMS platforms, e-commerce, or business websites.',
-};
+export const metadata = pageMetadata(
+  '/contact',
+  'Contact for Projects and Roles',
+  'Contact Volodymyr Bogryashov about a Shopify store, Next.js platform, mobile app or engineering role. Send a message or reach out by email, LinkedIn or Telegram.',
+);
 
 export default function Page() {
   return (
-    <main>
-      <ContactPage />
+    <main id="main-content">
+      <Schema data={{ '@type': 'ContactPage', url: SITE_CONFIG.domain + '/contact', mainEntity: person }} />
+      <ContactView />
     </main>
   );
 }

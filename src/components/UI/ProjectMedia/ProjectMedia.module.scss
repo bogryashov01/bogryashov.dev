@@ -1,0 +1,101 @@
+@use '@/styles/variables' as *;
+
+.media__link {
+  display: block;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.media {
+  width: 100%;
+  min-width: 0;
+  background: $surface;
+  border: 1px solid $rule;
+  border-radius: $radius-media;
+  overflow: hidden;
+  transition: border-color $transition;
+}
+
+.media__link:hover .media {
+  border-color: $rule-strong;
+}
+
+.media--feature {
+  width: min(1400px, calc(100vw - 64px));
+  margin-inline: auto;
+}
+
+.media--panel {
+  width: 100%;
+}
+
+.media__pad {
+  padding: 28px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.media__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  object-position: top center;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .media__image {
+    transition: transform 550ms cubic-bezier(0.22, 1, 0.36, 1), filter 350ms ease;
+  }
+
+  .media__link:hover .media:not(.media--constrain) .media__image {
+    transform: scale(1.025);
+    filter: brightness(1.04);
+  }
+}
+
+/* Tall-shot safety: scale down inside the pad, never crop UI */
+.media--constrain .media__pad {
+  max-height: min(85vh, 920px);
+  overflow: auto;
+}
+
+.media--constrain .media__image {
+  width: auto;
+  max-width: 100%;
+  max-height: min(calc(85vh - 56px), 864px);
+  height: auto;
+}
+
+@media (max-width: 900px) {
+  .media__pad {
+    padding: 16px;
+  }
+
+  .media--feature {
+    width: min(1400px, calc(100vw - 32px));
+  }
+}
+
+@media (max-width: 767px) {
+  .media--feature {
+    width: calc(100vw - 16px);
+    border-radius: $radius-media;
+  }
+
+  .media__pad {
+    padding: 10px;
+  }
+
+  .media--constrain .media__pad {
+    max-height: none;
+    overflow: visible;
+  }
+
+  .media--constrain .media__image {
+    width: 100%;
+    max-height: none;
+  }
+}

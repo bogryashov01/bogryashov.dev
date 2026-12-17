@@ -1,0 +1,198 @@
+@use '@/styles/variables' as *;
+
+.cv {
+  padding: 56px 0 96px;
+}
+
+.cv__header {
+  padding-bottom: 40px;
+  margin-bottom: 8px;
+}
+
+.cv__kicker {
+  margin: 0 0 14px;
+  font-family: $font-mono;
+  font-size: $fs-meta;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: $accent;
+}
+
+.cv__title {
+  margin: 0;
+  font-family: $font-display;
+  font-size: clamp(40px, 6.5vw, 72px);
+  font-weight: 600;
+  letter-spacing: $track-tight;
+  line-height: $lh-tight;
+}
+
+.cv__role {
+  margin: 20px 0 0;
+  max-width: 60ch;
+  font-size: $fs-lead;
+  line-height: 1.45;
+  color: $ink-soft;
+}
+
+.cv__meta {
+  margin: 14px 0 0;
+  font-size: $fs-sm;
+  color: $muted;
+
+  a {
+    color: $ink;
+    border-bottom: 1px solid $rule-strong;
+    transition:
+      color $transition,
+      border-color $transition;
+
+    &:hover {
+      color: $accent;
+      border-color: $accent;
+    }
+  }
+}
+
+.cv__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.cv__block {
+  padding: 40px 0 8px;
+  border-top: 1px solid $rule;
+  margin-top: 32px;
+}
+
+.cv__heading {
+  margin: 0 0 22px;
+  font-family: $font-mono;
+  font-size: $fs-meta;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: $accent;
+}
+
+.cv__summary {
+  margin: 0;
+  max-width: 78ch;
+  font-size: $fs-lead;
+  line-height: 1.6;
+  color: $ink-soft;
+}
+
+.cv__skills {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.cv__jobs {
+  display: grid;
+  gap: 20px;
+}
+
+.cv__card {
+  height: 100%;
+  padding: 28px;
+  border: 1px solid $rule;
+  border-radius: $radius-card;
+  background: $surface;
+}
+
+.cv__cardTitle {
+  margin: 0 0 10px;
+  font-size: $fs-sm;
+  font-weight: 600;
+  color: $ink;
+}
+
+.cv__cardText {
+  margin: 0;
+  font-size: $fs-base;
+  line-height: 1.6;
+  color: $ink-soft;
+}
+
+.cv__jobTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 24px;
+}
+
+.cv__jobTitle {
+  margin: 0;
+  font-family: $font-display;
+  font-size: $fs-h3;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.cv__period {
+  font-family: $font-mono;
+  font-size: $fs-sm;
+  color: $muted;
+  white-space: nowrap;
+}
+
+.cv__company {
+  margin: 8px 0 0;
+  font-size: $fs-base;
+  color: $muted;
+}
+
+.cv__list {
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+
+  li {
+    position: relative;
+    padding-left: 18px;
+    font-size: $fs-body;
+    line-height: 1.55;
+    color: $ink-soft;
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.6em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: $accent;
+    }
+  }
+}
+
+.cv__note {
+  margin: 24px 0 0;
+  font-size: $fs-base;
+  color: $muted;
+}
+
+@media (max-width: 900px) {
+  .cv__skills {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .cv {
+    padding: 40px 0 64px;
+  }
+
+  .cv__card {
+    padding: 22px;
+  }
+}

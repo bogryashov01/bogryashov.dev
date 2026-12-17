@@ -1,0 +1,81 @@
+@use '@/styles/variables' as *;
+
+.close {
+  position: relative;
+  padding: 120px 0 140px;
+  border-top: 1px solid $rule;
+  overflow: hidden;
+}
+
+.close::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -40%;
+  width: min(90vw, 900px);
+  height: min(90vw, 900px);
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, $accent-glow, transparent 70%);
+  pointer-events: none;
+}
+
+.close__inner {
+  position: relative;
+  max-width: 820px;
+}
+
+.close__kicker {
+  margin: 0 0 16px;
+  font-family: $font-mono;
+  font-size: $fs-meta;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: $accent;
+}
+
+.close__title {
+  margin: 0 0 20px;
+  font-family: $font-display;
+  font-size: clamp(40px, 6vw, 72px);
+  font-weight: 700;
+  letter-spacing: $track-tight;
+  line-height: 1.02;
+  max-width: 14ch;
+}
+
+.close__lead {
+  margin: 0 0 36px;
+  max-width: 42ch;
+  font-size: $fs-lead;
+  line-height: 1.5;
+  color: $ink-soft;
+}
+
+.close__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px 32px;
+}
+
+.close__email {
+  font-family: $font-mono;
+  font-size: $fs-sm;
+  color: $muted;
+  transition: color $transition;
+
+  &:hover {
+    color: $ink;
+  }
+}
+
+@media (max-width: 767px) {
+  .close {
+    padding: 80px 0 100px;
+  }
+
+  .close__title {
+    max-width: none;
+  }
+}

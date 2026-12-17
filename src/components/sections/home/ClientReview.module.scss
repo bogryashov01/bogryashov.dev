@@ -1,0 +1,38 @@
+@use '@/styles/variables' as *;
+
+.review {
+  padding: 24px 0 88px;
+}
+
+.review__card {
+  padding: clamp(28px, 5vw, 64px);
+  border: 1px solid $rule;
+  border-radius: 24px;
+  background: $surface;
+}
+
+.review__kicker {
+  margin: 0 0 24px;
+  font-family: $font-mono;
+  font-size: $fs-meta;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: $accent;
+}
+
+.review__quote {
+  margin: 0;
+  max-width: 22ch;
+  font-family: $font-display;
+  font-size: clamp(32px, 5vw, 60px);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: $track-tight;
+  color: $ink;
+}
+
+.review__author {
+  margin: 24px 0 28px;
+  font-size: $fs-sm;
+  color: $muted;
+}

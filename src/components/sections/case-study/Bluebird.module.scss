@@ -1,0 +1,200 @@
+@use '@/styles/variables' as *;
+
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3vw;
+  align-items: center;
+  padding: 24px 0 44px;
+
+  h1 {
+    font-size: clamp(62px, 7.6vw, 110px);
+    span { color: $accent; }
+  }
+
+  p {
+    max-width: 39ch;
+    margin: 24px 0 32px;
+    color: $ink-soft;
+    font-size: clamp(18px, 1.55vw, 23px);
+  }
+
+  a {
+    display: inline-block;
+    background: $ink;
+    color: $bg;
+    border-radius: 32px;
+    padding: 14px 22px;
+    font: 600 14px $font-sans;
+    &:hover { background: $accent-hover; }
+  }
+}
+
+.showcase { width: min(100%, 610px); margin: auto; }
+
+.phone {
+  display: block;
+  aspect-ratio: 88 / 179;
+  background-size: 523% auto;
+  background-position-y: 73.5%;
+  border-radius: 16% / 8%;
+  box-shadow: 0 0 0 1px #ffffff45, 0 16px 36px #0008;
+}
+
+.stage {
+  position: relative;
+  aspect-ratio: 1.2;
+  background: radial-gradient(ellipse, #224da6a6, transparent 69%);
+  svg { position: absolute; width: 100%; }
+  .phone {
+    position: absolute;
+    left: 9%;
+    top: 14%;
+    width: 29%;
+    transform: rotate(-12deg);
+    &:nth-of-type(2) { left: 62%; transform: rotate(12deg); }
+    transition: transform 400ms ease, left 400ms ease, width 400ms ease, top 400ms ease;
+    &:last-child {
+      left: 32%;
+      width: 36%;
+      top: 5%;
+      transform: none;
+      z-index: 1;
+    }
+  }
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  font: 13px $font-mono;
+  color: $ink-soft;
+  span { text-align: center; min-width: 220px; }
+  button {
+    width: 44px;
+    height: 44px;
+    background: $surface;
+    border: 1px solid $rule-strong;
+    border-radius: 50%;
+    font-size: 21px;
+    cursor: pointer;
+    &:hover { color: $accent-hover; border-color: $accent; }
+  }
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+  border-block: 1px solid $rule-strong;
+  margin: 0;
+  padding: 30px 0;
+  dt { font: 13px $font-mono; color: $muted; }
+  dd { margin: 8px 0 0; font-weight: 500; }
+  span {
+    display: inline-block;
+    margin-right: 9px;
+    width: 7px;
+    height: 7px;
+    background: #67dbac;
+    border-radius: 50%;
+  }
+}
+
+.build {
+  display: grid;
+  grid-template-columns: 32% 1fr;
+  align-items: start;
+  gap: 5%;
+  padding: clamp(60px, 8vw, 120px) 0;
+
+  h2 {
+    font-size: clamp(40px, 4.7vw, 70px);
+    position: sticky;
+    top: 115px;
+    span { color: $accent; }
+  }
+  h3 {
+    margin: 0;
+    font: 600 clamp(26px, 2.6vw, 40px)/1.12 $font-display;
+    letter-spacing: -0.035em;
+  }
+  small {
+    display: block;
+    font: 14px $font-mono;
+    color: $accent-hover;
+    margin-bottom: 16px;
+  }
+  p {
+    font-size: clamp(16px, 1.3vw, 19px);
+    max-width: 52ch;
+    color: $ink-soft;
+    margin: 16px 0 0;
+  }
+}
+
+.feature {
+  display: grid;
+  grid-template-columns: 1fr 28%;
+  gap: 6%;
+  align-items: center;
+  padding: 42px 0;
+  border-bottom: 1px solid $rule;
+  &:first-child { padding-top: 0; }
+  .phone { width: min(100%, 164px); margin: auto; }
+}
+
+.release {
+  padding-top: 44px;
+  p { margin-bottom: 20px; }
+  a { color: $accent-hover; font-weight: 500; }
+}
+
+.stack {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px 40px;
+  padding: 36px 0;
+  border-block: 1px solid $rule-strong;
+  h2 { margin-right: auto; font-size: 32px; }
+  span { display: flex; align-items: center; gap: 12px; font-size: 18px; }
+  svg { width: 28px; color: $accent-hover; }
+}
+
+h2.galleryTitle {
+  margin: clamp(52px, 7vw, 96px) 0 32px;
+  font-size: clamp(36px, 4vw, 60px);
+}
+
+@media (max-width: 800px) {
+  .hero, .build { grid-template-columns: 1fr; gap: 36px; }
+  .hero {
+    padding-top: 32px;
+    h1 { font-size: min(14vw, 82px); }
+    p { margin: 16px 0 22px; font-size: 17px; }
+  }
+  .showcase { max-width: 470px; }
+  .controls {
+    font-size: 11px;
+    gap: 6px;
+    span { min-width: 176px; }
+  }
+  .facts {
+    grid-template-columns: 1fr 1fr;
+    font-size: 14px;
+    gap: 22px 12px;
+  }
+  .build h2 { position: static; }
+  .stack h2 { width: 100%; }
+}
+
+@media (max-width: 520px) {
+  .feature {
+    grid-template-columns: 1fr;
+    gap: 26px;
+    .phone { width: 52%; }
+  }
+}

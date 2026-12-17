@@ -2,97 +2,85 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Container from '@/components/UI/Container/Container';
-import Button from '@/components/UI/Button/Button';
-import { NAV_ITEMS } from '@/lib/site-config';
+import { NAV_ITEMS, SITE_CONFIG, SOCIAL_ITEMS } from '@/lib/site-config';
 import styles from './Header.module.scss';
+
+function Brand({ onClick }: { onClick?: () => void }) {
+  return (
+    <Link href="/" className={styles.brand} aria-label="bogryashov.dev home" onClick={onClick}>
+      bogryashov<span>.dev</span>
+    </Link>
+  );
+}
+
+function Availability() {
+  return <span className={styles.status}>Open to roles &amp; projects</span>;
+}
 
 export default function Header() {
   const pathname = usePathname();
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const closeMenu = () => dialog.current?.close();
 
   useEffect(() => {
-    setIsMobileMenuOpen(false);
+    closeMenu();
   }, [pathname]);
 
   useEffect(() => {
-    document.body.style.overflow = isMobileMenuOpen ? 'hidden' : '';
-
+    const desktop = window.matchMedia('(min-width: 901px)');
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    desktop.addEventListener('change', closeMenu);
     return () => {
-      document.body.style.overflow = '';
+      window.removeEventListener('scroll', onScroll);
+      desktop.removeEventListener('change', closeMenu);
     };
-  }, [isMobileMenuOpen]);
+  }, []);
+
+  const links = NAV_ITEMS.map(({ href, label }) => (
+    <Link
+      key={href}
+      href={href}
+      aria-current={pathname === href ? 'page' : pathname.startsWith(`${href}/`) ? 'location' : undefined}
+      onClick={closeMenu}>
+      {label}
+    </Link>
+  ));
 
   return (
-    <header className={styles.header}>
+    <header className={styles.header} data-scrolled={scrolled}>
       <Container>
-        <div className={styles.header__inner}>
-          <Link href="/" className={styles.header__logo} aria-label="Bogryashov.dev home">
-            <span className={styles.header__logoB}>B</span>
-            <span className={styles.header__logoText}>ogryashov</span>
-            <span className={styles.header__logoDev}>.dev</span>
-          </Link>
-
-          <nav className={styles.header__nav}>
-            {NAV_ITEMS.map((item) => {
-              const isActive = pathname === item.href;
-
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className={`${styles.header__navLink} ${isActive ? styles['header__navLink--active'] : ''}`.trim()}>
-                  {item.label}
-                </Link>
-              );
-            })}
-          </nav>
-
-          <div className={styles.header__cta}>
-            <Button as="link" href="/contact" size="md">
-              Discuss a project
-            </Button>
-          </div>
-
-          <button
-            type="button"
-            className={`${styles.header__burger} ${isMobileMenuOpen ? styles['header__burger--active'] : ''}`.trim()}
-            aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
-            aria-expanded={isMobileMenuOpen}
-            onClick={() => setIsMobileMenuOpen((prev) => !prev)}>
-            <span />
-            <span />
+        <div className={styles.bar}>
+          <Brand />
+          <nav className={styles.nav} aria-label="Primary">{links}</nav>
+          <Availability />
+          <button type="button" className={styles.toggle} aria-haspopup="dialog" onClick={() => dialog.current?.showModal()}>
+            Menu
           </button>
         </div>
       </Container>
-
-      <div className={`${styles.header__mobileOverlay} ${isMobileMenuOpen ? styles['header__mobileOverlay--open'] : ''}`.trim()}>
+      <dialog className={styles.menu} ref={dialog} aria-label="Navigation">
         <Container>
-          <div className={styles.header__mobilePanel}>
-            <nav className={styles.header__mobileNav}>
-              {NAV_ITEMS.map((item) => {
-                const isActive = pathname === item.href;
-
-                return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    className={`${styles.header__mobileLink} ${isActive ? styles['header__mobileLink--active'] : ''}`.trim()}>
-                    {item.label}
-                  </Link>
-                );
-              })}
-            </nav>
-
-            <div className={styles.header__mobileActions}>
-              <Button as="link" href="/contact" size="lg" className={styles.header__mobileButton}>
-                Discuss a project
-              </Button>
+          <div className={styles.bar}>
+            <Brand onClick={closeMenu} />
+            <button type="button" className={styles.toggle} onClick={closeMenu}>Close</button>
+          </div>
+          <nav className={styles.mobileNav} aria-label="Mobile">{links}</nav>
+          <div className={styles.contact}>
+            <Availability />
+            <a href={`mailto:${SITE_CONFIG.email}`}>{SITE_CONFIG.email}</a>
+            <div>
+              {SOCIAL_ITEMS.map(({ href, label }) => (
+                <a key={href} href={href} target="_blank" rel="noreferrer">{label} ↗</a>
+              ))}
             </div>
           </div>
         </Container>
-      </div>
+      </dialog>
     </header>
   );
 }

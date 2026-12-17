@@ -1,0 +1,48 @@
+@use '@/styles/variables' as *;
+
+.globe {
+  width: min(100%, 610px);
+  margin: 0 auto;
+
+  canvas {
+    width: 100%;
+    aspect-ratio: 1;
+    height: auto;
+    cursor: grab;
+    touch-action: pan-y pinch-zoom;
+    background: radial-gradient(circle at center, #112550 0%, #0a1632 32%, #112656 52%, #284f9c 60.8%, #78a6ff 61.15%, #1f4ba555 61.5%, transparent 70%);
+    &:active { cursor: grabbing; }
+  }
+
+  figcaption {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+  }
+
+  figcaption div {
+    display: grid;
+    gap: 3px;
+    text-align: center;
+    width: min(210px, 100%);
+    strong { font-size: 15px; line-height: 1.2; }
+    span { color: $ink-soft; font-size: 13px; }
+  }
+
+  button {
+    display: grid;
+    place-items: center;
+    min-width: 44px;
+    height: 44px;
+    border: 1px solid $rule-strong;
+    border-radius: 30px;
+    color: $ink-soft;
+    background: $surface;
+    font-size: 18px;
+    cursor: pointer;
+    flex-shrink: 0;
+    &:last-child { font-size: 13px; }
+    &:hover { border-color: $accent; color: $ink; }
+  }
+}
