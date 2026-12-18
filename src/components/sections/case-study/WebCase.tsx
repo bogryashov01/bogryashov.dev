@@ -69,25 +69,6 @@ const presentations: Record<string, Presentation> = {
     ],
     intro: 'I built a custom online store for a Dubai fashion brand, from the collection pages to the backend and deployment.',
   },
-  'nobody-audio': {
-    location: 'Sydney, Australia',
-    platform: 'Shopify',
-    features: [
-      {
-        heading: 'Brand story',
-        description: 'I’m rebuilding the store on Shopify. These screenshots show the current site, starting with the brand introduction and its focus on wireless audio.',
-      },
-      {
-        heading: 'Shop',
-        description: 'The current shop puts four models side by side. Customers can compare prices and narrow the range by features such as noise cancellation.',
-      },
-      {
-        heading: 'Product page',
-        description: 'The current product page brings the image gallery, color choices and purchase controls together. It’s a reference for the Shopify rebuild, which is still in progress.',
-      },
-    ],
-    intro: 'I’m rebuilding the online store for a wireless earbuds brand on Shopify.',
-  },
   'duke-horlogerie': {
     platform: 'Vue',
     location: 'Luxembourg',

@@ -13,7 +13,6 @@ const cities = [
   { company: 'Red Rocket Software', name: 'Poznań', country: 'Poland', lat: 52.41, lon: 16.93 },
   { company: 'Jed Security', name: 'Tel Aviv', country: 'Israel', lat: 32.08, lon: 34.78 },
   { company: 'Miss Helena Brand', name: 'Dubai', country: 'UAE', lat: 25.2, lon: 55.27 },
-  { company: 'Nobody Audio', name: 'Sydney', country: 'Australia', lat: -33.87, lon: 151.21 },
 ];
 const overview = { lon: -5, lat: 27 };
 

@@ -15,8 +15,6 @@ const IMAGE_SIZE: Record<string, { width: number; height: number }> = {
   '/images/dimple/main.jpg': { width: 1440, height: 900 },
   '/images/dimple/dimple-2.jpg': { width: 1440, height: 900 },
   '/images/helena/main.jpg': { width: 1440, height: 900 },
-  '/images/nobody/main.jpg': { width: 1440, height: 900 },
-  '/images/nobody/nobody-2.jpg': { width: 1440, height: 900 },
   '/images/duke/duke.jpg': { width: 1920, height: 866 },
   '/images/duke/duke-2.jpg': { width: 1916, height: 903 },
   '/images/duke/duke-3.jpg': { width: 1913, height: 926 },
